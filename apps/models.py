@@ -51,3 +51,47 @@ class Blog(models.Model):
     def __str__(self) -> str:
         return f"{self.title} - {self.author.username}"    
     
+
+
+class Comment(models.Model):
+    blog = models.ForeignKey(Blog, on_delete=models.CASCADE, related_name='comments')
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    name = models.CharField(max_length=255, blank=True)
+    email = models.EmailField(blank=True)
+    content = models.TextField(verbose_name="Sharh")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self) -> str:
+        return f"Comment by {self.name or (self.user.username if self.user else 'Anon')} on {self.blog.title}"
+
+
+class Like(models.Model):
+    blog = models.ForeignKey(Blog, on_delete=models.CASCADE, related_name='likes')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    session_key = models.CharField(max_length=40, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=['blog', 'user']), models.Index(fields=['blog', 'session_key'])]
+
+    def __str__(self) -> str:
+        who = self.user.username if self.user else f"session:{self.session_key}"
+        return f"Like by {who} on {self.blog.title}"
+
+
+class CommentLike(models.Model):
+    comment = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name='likes')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    session_key = models.CharField(max_length=40, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=['comment', 'user']), models.Index(fields=['comment', 'session_key'])]
+
+    def __str__(self) -> str:
+        who = self.user.username if self.user else f"session:{self.session_key}"
+        return f"Like by {who} on comment {self.comment.id}"
+

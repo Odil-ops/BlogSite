@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import User, Category, Blog
+from .models import User, Category, Blog, Comment, Like
 
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
@@ -18,3 +18,16 @@ class BlogAdmin(admin.ModelAdmin):
     list_filter = ('category_id', 'created_at', 'author')
     readonly_fields = ('created_at',)
 
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ('blog', 'name', 'user', 'created_at')
+    search_fields = ('name', 'email', 'content')
+    readonly_fields = ('created_at',)
+
+
+@admin.register(Like)
+class LikeAdmin(admin.ModelAdmin):
+    list_display = ('blog', 'user', 'session_key', 'created_at')
+    search_fields = ('session_key',)
+    readonly_fields = ('created_at',)

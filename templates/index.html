@@ -10,7 +10,7 @@
 			<div class="row align-items-stretch retro-layout">
 				<div class="col-md-4">
 					{% for blog in blogs|slice:":1" %}
-					<a href="{% url 'home' %}" class="h-entry mb-30 v-height gradient">
+				<a href="{% url 'blog_detail' blog.pk %}" class="h-entry mb-30 v-height gradient">
 						<div class="featured-img" style="background-image: url('{{ blog.image }}');"></div>
 						<div class="text">
 							<span class="date">{{ blog.created_at|date:"M. d, Y" }}</span>
@@ -19,7 +19,7 @@
 					</a>
 					{% endfor %}
 					{% for blog in blogs|slice:"1:2" %}
-					<a href="{% url 'home' %}" class="h-entry v-height gradient">
+				<a href="{% url 'blog_detail' blog.pk %}" class="h-entry v-height gradient">
 						<div class="featured-img" style="background-image: url('{{ blog.image }}');"></div>
 						<div class="text">
 							<span class="date">{{ blog.created_at|date:"M. d, Y" }}</span>
@@ -30,7 +30,7 @@
 				</div>
 				<div class="col-md-4">
 					{% for blog in blogs|slice:"2:3" %}
-					<a href="{% url 'home' %}" class="h-entry img-5 h-100 gradient">
+				<a href="{% url 'blog_detail' blog.pk %}" class="h-entry img-5 h-100 gradient">
 						<div class="featured-img" style="background-image: url('{{ blog.image }}');"></div>
 						<div class="text">
 							<span class="date">{{ blog.created_at|date:"M. d, Y" }}</span>
@@ -41,16 +41,16 @@
 				</div>
 				<div class="col-md-4">
 					{% for blog in blogs|slice:"3:4" %}
-					<a href="{% url 'home' %}" class="h-entry mb-30 v-height gradient">
-						<div class="featured-img" style="background-image: url('{{ blog.image }}');"></div>
-						<div class="text">
-							<span class="date">{{ blog.created_at|date:"M. d, Y" }}</span>
-							<h2>{{ blog.title }}</h2>
-						</div>
-					</a>
-					{% endfor %}
-					{% for blog in blogs|slice:"4:5" %}
-					<a href="{% url 'home' %}" class="h-entry v-height gradient">
+				<a href="{% url 'blog_detail' blog.pk %}" class="h-entry mb-30 v-height gradient">
+					<div class="featured-img" style="background-image: url('{{ blog.image }}');"></div>
+					<div class="text">
+						<span class="date">{{ blog.created_at|date:"M. d, Y" }}</span>
+						<h2>{{ blog.title }}</h2>
+					</div>
+				</a>
+				{% endfor %}
+				{% for blog in blogs|slice:"4:5" %}
+				<a href="{% url 'blog_detail' blog.pk %}" class="h-entry v-height gradient">
 						<div class="featured-img" style="background-image: url('{{ blog.image }}');"></div>
 						<div class="text">
 							<span class="date">{{ blog.created_at|date:"M. d, Y" }}</span>
@@ -86,14 +86,14 @@
 			{% if blogs %}
 				{% for blog in blogs %}
 				  <div class="blog-entry d-flex blog-entry-search-item">
-					<a href="{% url 'home' %}" class="img-link me-4">
+					<a href="{% url 'blog_detail' blog.pk %}" class="img-link me-4">
 					  <img src="{{ blog.image }}" alt="Image" class="img-fluid">
 					</a>
 					<div>
 					  <span class="date">{{ blog.created_at|date:"M. d, Y" }} &bullet; <a href="#">{{ blog.category_id.title }}</a></span>
-					  <h2><a href="{% url 'home' %}">{{ blog.title }}</a></h2>
+					  <h2><a href="{% url 'blog_detail' blog.pk %}">{{ blog.title }}</a></h2>
 					  <p>{{ blog.short_description }}</p>
-					  <p><a href="{% url 'home' %}" class="btn btn-sm btn-outline-primary">Davamini O'qish</a></p>
+				  <p><a href="{% url 'blog_detail' blog.pk %}" class="btn btn-sm btn-outline-primary">Davomini O'qish</a></p>
 					</div>
 				  </div>
 				{% endfor %}
@@ -135,7 +135,7 @@
               <ul>
                 {% for blog in blogs|slice:":3" %}
                 <li>
-                  <a href="">
+                  <a href="{% url 'blog_detail' blog.pk %}">
                     <img src="{{ blog.image }}" alt="Image placeholder" class="me-4 rounded">
                     <div class="text">
                       <h4>{{ blog.title }}</h4>
